@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4D8EF6" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Помодоро-таймер со статистикой фокус-сессий | LifeKPI</title>
+    <meta name="description" content="Помодоро-таймер со статистикой: смотрите завершённые сессии, серию активных дней, время в фокусе и результат недели в LifeKPI. Без регистрации." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="__SITE_URL__/pomodoro-statistika/" />
+    <link rel="alternate" hreflang="ru" href="__SITE_URL__/pomodoro-statistika/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/en/pomodoro-statistics/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/pomodoro-statistika/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LifeKPI Pomodoro Timer" />
+    <meta property="og:title" content="Помодоро-таймер со статистикой | LifeKPI" />
+    <meta property="og:description" content="Завершённые фокус-сессии, серия дней и время в фокусе в бесплатном браузерном таймере." />
+    <meta property="og:url" content="__SITE_URL__/pomodoro-statistika/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Статистика фокус-сессий в LifeKPI Помодоро" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Помодоро-таймер со статистикой | LifeKPI" />
+    <meta name="twitter:description" content="Смотрите фокус-сессии, серию дней и время в фокусе без регистрации." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      try {
+        var theme = window.localStorage.getItem('pomodoro-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme ? theme === 'dark' : prefersDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": "__SITE_URL__/#organization", "name": "LifeKPI", "url": "https://lifekpi.ru/", "logo": { "@type": "ImageObject", "url": "__SITE_URL__/icon-512.png" } },
+          { "@type": ["SoftwareApplication", "WebApplication"], "@id": "__SITE_URL__/#application", "name": "LifeKPI Pomodoro Timer", "alternateName": "LifeKPI Помодоро-таймер", "url": "__SITE_URL__/", "description": "Бесплатный браузерный Помодоро-таймер с задачами, подзадачами и статистикой без регистрации.", "applicationCategory": "ProductivityApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "publisher": { "@id": "__SITE_URL__/#organization" } },
+          { "@type": "WebPage", "@id": "__SITE_URL__/pomodoro-statistika/#webpage", "url": "__SITE_URL__/pomodoro-statistika/", "name": "Помодоро-таймер со статистикой", "description": "Практическая страница о статистике фокус-сессий в LifeKPI Pomodoro Timer.", "inLanguage": "ru", "isPartOf": { "@id": "__SITE_URL__/#website" }, "about": { "@id": "__SITE_URL__/#application" }, "mainEntity": { "@id": "__SITE_URL__/#application" }, "breadcrumb": { "@id": "__SITE_URL__/pomodoro-statistika/#breadcrumb" } },
+          { "@type": "BreadcrumbList", "@id": "__SITE_URL__/pomodoro-statistika/#breadcrumb", "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Помодоро-таймер", "item": "__SITE_URL__/" },
+            { "@type": "ListItem", "position": 2, "name": "Помодоро со статистикой", "item": "__SITE_URL__/pomodoro-statistika/" }
+          ] },
+          { "@type": "FAQPage", "@id": "__SITE_URL__/pomodoro-statistika/#faq", "url": "__SITE_URL__/pomodoro-statistika/#faq", "inLanguage": "ru", "mainEntity": [
+            { "@type": "Question", "name": "Какие данные показывает статистика?", "acceptedAnswer": { "@type": "Answer", "text": "LifeKPI показывает количество завершённых помодоро, серию активных дней, общее время в фокусе, результат за неделю и распределение времени между работой и перерывами." } },
+            { "@type": "Question", "name": "Нужна ли регистрация для сохранения статистики?", "acceptedAnswer": { "@type": "Answer", "text": "Нет. Настройки, задачи и история фокус-сессий сохраняются локально в браузере пользователя." } },
+            { "@type": "Question", "name": "Можно ли смотреть статистику по задаче?", "acceptedAnswer": { "@type": "Answer", "text": "Перед фокус-сессией можно выбрать задачу. Это помогает связывать работу с конкретным делом и видеть историю фокуса вместе с задачами." } },
+            { "@type": "Question", "name": "Что означает серия в статистике?", "acceptedAnswer": { "@type": "Answer", "text": "Серия показывает, сколько дней подряд вы проводили фокус-сессии. Это ориентир для привычки, а не оценка личной эффективности." } }
+          ] }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <main class="seo-content seo-content--page" aria-label="Помодоро-таймер со статистикой">
+      <article class="seo-content__inner seo-content__inner--statistics">
+        <header class="seo-content__hero">
+          <div class="seo-content__hero-copy">
+            <a class="seo-content__breadcrumb" href="/">← Вернуться к таймеру</a>
+            <h1>Помодоро-таймер со статистикой</h1>
+            <p class="seo-content__lead"><strong>LifeKPI показывает, во что превратились ваши фокус-сессии.</strong> Отслеживайте завершённые помодоро, серию активных дней, время в фокусе и результат недели в одном браузерном приложении.</p>
+            <a class="seo-content__action" href="/">Открыть таймер со статистикой</a>
+          </div>
+          <figure class="seo-content__visual seo-content__visual--hero">
+            <button class="seo-content__visual-trigger" type="button" data-image-lightbox aria-haspopup="dialog" aria-label="Открыть изображение статистики фокус-сессий в полном размере">
+              <picture>
+                <source type="image/webp" srcset="/seo/lifekpi-pomodoro-activity-statistics-ru-540.webp 540w, /seo/lifekpi-pomodoro-activity-statistics-ru-720.webp 720w, /seo/lifekpi-pomodoro-activity-statistics-ru-1080.webp 1080w" sizes="(max-width: 600px) 20rem, 17.75rem" />
+                <img src="/seo/lifekpi-pomodoro-activity-statistics-ru.png" data-full-image="/seo/lifekpi-pomodoro-activity-statistics-ru-1080.webp" width="1080" height="1920" alt="Статистика LifeKPI: завершённые помодоро, серия дней, время в фокусе и результат недели" fetchpriority="high" decoding="async" />
+              </picture>
+            </button>
+          </figure>
+        </header>
+
+        <section class="seo-content__section" aria-labelledby="statistics-what">
+          <h2 id="statistics-what">Что показывает статистика фокус-сессий</h2>
+          <p>Статистика нужна не для оценки себя по цифрам. Она помогает увидеть свой ритм работы: когда вы действительно начинаете, сколько времени уделяете задаче и как меняется привычка к фокусу.</p>
+          <ul class="seo-content__features">
+            <li>Количество завершённых помодоро за сегодня</li>
+            <li>Серию активных дней и лучший результат</li>
+            <li>Время в фокусе за неделю и за всё время</li>
+            <li>Распределение времени между работой, короткими и длинными перерывами</li>
+          </ul>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="statistics-workflow">
+          <h2 id="statistics-workflow">Как смотреть результаты после фокус-сессий</h2>
+          <ol class="seo-content__workflow">
+            <li><span class="seo-content__workflow-number" aria-hidden="true">1</span><div><strong>Запустите одну фокус-сессию.</strong><span>Выберите задачу, если хотите связать время с конкретным делом, и начните работу.</span></div></li>
+            <li><span class="seo-content__workflow-number" aria-hidden="true">2</span><div><strong>Завершите рабочий интервал.</strong><span>После сигнала сделайте перерыв. Завершённая сессия попадёт в историю и статистику.</span></div></li>
+            <li><span class="seo-content__workflow-number" aria-hidden="true">3</span><div><strong>Откройте вкладку статистики.</strong><span>Сравните сегодняшний результат с неделей и посмотрите, складывается ли комфортный для вас ритм.</span></div></li>
+          </ol>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="statistics-use">
+          <div class="seo-content__method-layout">
+            <div>
+              <h2 id="statistics-use">Как использовать цифры для следующего шага</h2>
+              <p>Если время в фокусе растёт, а задача не двигается, стоит уменьшить следующий шаг. Если сессии часто прерываются, попробуйте сделать интервал короче или убрать отвлекающие вкладки.</p>
+              <p>Статистика становится полезнее, когда вы связываете фокус-сессии с конкретными делами. Для этого используйте <a class="seo-content__inline-link" href="/pomodoro-s-zadachami/">Помодоро с задачами и подзадачами</a>.</p>
+              <p>Не стремитесь к идеальной серии. Несколько спокойных завершённых сессий дают более честную картину, чем попытка работать без пауз. Для конкретных рабочих и учебных сценариев используйте <a class="seo-content__inline-link" href="/timer-dlya-raboty-i-ucheby/">таймер для работы и учёбы</a>.</p>
+            </div>
+            <figure class="seo-content__visual seo-content__visual--settings">
+              <button class="seo-content__visual-trigger" type="button" data-image-lightbox aria-haspopup="dialog" aria-label="Открыть изображение прогресса по цели в полном размере">
+                <picture>
+                  <source type="image/webp" srcset="/seo/lifekpi-pomodoro-goal-progress-ru-540.webp 540w, /seo/lifekpi-pomodoro-goal-progress-ru-720.webp 720w, /seo/lifekpi-pomodoro-goal-progress-ru-1080.webp 1080w" sizes="(max-width: 600px) 20rem, 14.5rem" />
+                  <img src="/seo/lifekpi-pomodoro-goal-progress-ru.png" data-full-image="/seo/lifekpi-pomodoro-goal-progress-ru-1080.webp" width="1080" height="1920" alt="LifeKPI: фокус-сессия и список задач как путь к цели" loading="lazy" decoding="async" />
+                </picture>
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section id="faq" class="seo-content__section" aria-labelledby="statistics-faq">
+          <h2 id="statistics-faq">Частые вопросы о статистике Помодоро</h2>
+          <div class="seo-content__faq">
+            <details><summary>Какие данные показывает статистика?</summary><p>LifeKPI показывает завершённые помодоро, серию дней, время в фокусе, результат за неделю и распределение времени между работой и перерывами.</p></details>
+            <details><summary>Нужна ли регистрация для сохранения статистики?</summary><p>Нет. Настройки, задачи и история фокус-сессий сохраняются локально в браузере. Регистрация не требуется.</p></details>
+            <details><summary>Можно ли смотреть статистику по задаче?</summary><p>Перед фокус-сессией выберите задачу. Так рабочее время связывается с конкретным делом и остаётся в общей истории работы.</p></details>
+            <details><summary>Что означает серия в статистике?</summary><p>Серия показывает, сколько дней подряд вы проводили фокус-сессии. Это ориентир для привычки, а не оценка продуктивности.</p></details>
+          </div>
+        </section>
+
+        <aside class="seo-content__note">Статистика, задачи и настройки LifeKPI Pomodoro Timer хранятся локально в браузере. Сервис не требует регистрации и не заменяет профессиональную систему учёта рабочего времени.</aside>
+
+        <footer class="seo-content__footer">
+          <nav class="seo-content__links" aria-label="Страницы сайта">
+            <a href="/">Открыть таймер</a>
+            <a href="/pomodoro-s-zadachami/">Помодоро с задачами</a>
+            <a href="/method/">Как работает методика</a>
+            <a href="/about/">О проекте</a>
+            <a href="/privacy/">Конфиденциальность</a>
+            <a href="/terms/">Условия использования</a>
+            <a href="/en/pomodoro-statistics/" lang="en">English version</a>
+          </nav>
+          <p class="seo-content__footer-copyright">© 2026 LifeKPI. Все права защищены.</p>
+        </footer>
+      </article>
+    </main>
+    <dialog class="seo-content__image-dialog" data-image-dialog aria-label="Просмотр изображения">
+      <div class="seo-content__image-dialog-frame">
+        <button class="seo-content__image-dialog-close" type="button" data-image-dialog-close aria-label="Закрыть просмотр изображения"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        <img data-image-dialog-image alt="" />
+      </div>
+    </dialog>
+    <script>
+      (function () {
+        var dialog = document.querySelector('[data-image-dialog]'); var dialogImage = document.querySelector('[data-image-dialog-image]'); var closeButton = document.querySelector('[data-image-dialog-close]'); var returnFocus = null;
+        if (!dialog || !dialogImage || !closeButton || !dialog.showModal) return;
+        document.querySelectorAll('[data-image-lightbox]').forEach(function (trigger) { trigger.addEventListener('click', function () { var source = trigger.querySelector('img'); if (!source) return; returnFocus = trigger; dialogImage.src = source.dataset.fullImage || source.currentSrc || source.src; dialogImage.alt = source.alt; dialog.showModal(); }); });
+        closeButton.addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', function () { dialogImage.alt = ''; if (returnFocus) returnFocus.focus(); returnFocus = null; });
+      }());
+    </script>
+  </body>
+</html>

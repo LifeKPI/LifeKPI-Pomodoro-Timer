@@ -1,0 +1,19 @@
+{
+  "name": "LifeKPI Помодоро",
+  "short_name": "LifeKPI Помодоро",
+  "description": "Бесплатный Помодоро-таймер для работы и учёбы с задачами, статистикой и фоновыми звуками.",
+  "lang": "ru",
+  "id": "/",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#4D8EF6",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/icon-desktop-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-desktop-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

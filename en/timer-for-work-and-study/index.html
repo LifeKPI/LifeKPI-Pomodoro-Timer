@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4D8EF6" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Pomodoro Timer for Work and Study Online | LifeKPI</title>
+    <meta name="description" content="A free Pomodoro timer for work and study with tasks, subtasks, adjustable intervals, statistics, and ambient sounds. Runs in your browser with no account required." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="__SITE_URL__/en/timer-for-work-and-study/" />
+    <link rel="alternate" hreflang="ru" href="__SITE_URL__/timer-dlya-raboty-i-ucheby/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/en/timer-for-work-and-study/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/timer-dlya-raboty-i-ucheby/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LifeKPI Pomodoro Timer" />
+    <meta property="og:title" content="Pomodoro Timer for Work and Study | LifeKPI" />
+    <meta property="og:description" content="Start focus sessions, manage tasks, and review statistics in your browser with no account required." />
+    <meta property="og:url" content="__SITE_URL__/en/timer-for-work-and-study/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LifeKPI Pomodoro Timer for work and study" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pomodoro Timer for Work and Study | LifeKPI" />
+    <meta name="twitter:description" content="Tasks, focus sessions, and statistics in a free browser-based timer." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      try {
+        var theme = window.localStorage.getItem('pomodoro-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme ? theme === 'dark' : prefersDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": "__SITE_URL__/#organization", "name": "LifeKPI", "url": "https://lifekpi.ru/", "logo": { "@type": "ImageObject", "url": "__SITE_URL__/icon-512.png" } },
+          { "@type": ["SoftwareApplication", "WebApplication"], "@id": "__SITE_URL__/#application", "name": "LifeKPI Pomodoro Timer", "alternateName": "Pomodoro Timer by LifeKPI", "url": "__SITE_URL__/en/", "description": "A free browser-based Pomodoro timer with tasks, subtasks, and statistics. No account is required.", "applicationCategory": "ProductivityApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "publisher": { "@id": "__SITE_URL__/#organization" } },
+          { "@type": "WebPage", "@id": "__SITE_URL__/en/timer-for-work-and-study/#webpage", "url": "__SITE_URL__/en/timer-for-work-and-study/", "name": "Pomodoro Timer for Work and Study", "description": "A practical page about focus sessions for work and study in LifeKPI Pomodoro Timer.", "inLanguage": "en", "isPartOf": { "@id": "__SITE_URL__/#website" }, "about": { "@id": "__SITE_URL__/#application" }, "mainEntity": { "@id": "__SITE_URL__/#application" }, "breadcrumb": { "@id": "__SITE_URL__/en/timer-for-work-and-study/#breadcrumb" } },
+          { "@type": "BreadcrumbList", "@id": "__SITE_URL__/en/timer-for-work-and-study/#breadcrumb", "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Pomodoro Timer", "item": "__SITE_URL__/en/" },
+            { "@type": "ListItem", "position": 2, "name": "Timer for Work and Study", "item": "__SITE_URL__/en/timer-for-work-and-study/" }
+          ] },
+          { "@type": "FAQPage", "@id": "__SITE_URL__/en/timer-for-work-and-study/#faq", "url": "__SITE_URL__/en/timer-for-work-and-study/#faq", "inLanguage": "en", "mainEntity": [
+            { "@type": "Question", "name": "Can I use this Pomodoro timer for work?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. In LifeKPI, choose a work task, run a focus session, take a break, and review your focus-time statistics." } },
+            { "@type": "Question", "name": "Can I use the timer for studying?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add a study task, break it into subtasks, and complete one clear next step during a focus session." } },
+            { "@type": "Question", "name": "Can I change the focus-session duration?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. In settings, change the duration of work, short breaks, and long breaks." } },
+            { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. LifeKPI works in the browser with no account. Tasks, settings, and session history are stored locally in the browser." } }
+          ] }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- THESIS: One calm timer turns both work and study into a visible next step, avoiding separate near-duplicate pages. OWN-WORLD: LifeKPI's light blue product surface, Onest typography, real app screenshots and restrained controls. STORY: A visitor recognises one tool for their scenario, then starts a session. FIRST VIEWPORT: Clear H1 and CTA on the left, a real timer screen on the right. FORM: Existing LifeKPI reading-page system, code-led extension. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance -->
+    <main class="seo-content seo-content--page" aria-label="Pomodoro Timer for Work and Study">
+      <article class="seo-content__inner seo-content__inner--scenarios">
+        <header class="seo-content__hero">
+          <div class="seo-content__hero-copy">
+            <a class="seo-content__breadcrumb" href="/en/">← Back to the timer</a>
+            <h1>Pomodoro Timer for Work and Study</h1>
+            <p class="seo-content__lead"><strong>LifeKPI helps you begin one clear block of work.</strong> Choose a task, run a focus session, take a break, and see how your time adds up to progress.</p>
+            <a class="seo-content__action" href="/en/">Start a focus session</a>
+          </div>
+          <figure class="seo-content__visual seo-content__visual--hero">
+            <button class="seo-content__visual-trigger" type="button" data-image-lightbox aria-haspopup="dialog" aria-label="Open the Pomodoro timer image in full size">
+              <picture>
+                <source type="image/webp" srcset="/seo/lifekpi-pomodoro-focus-timer-25-minutes-en-540.webp 540w, /seo/lifekpi-pomodoro-focus-timer-25-minutes-en-720.webp 720w, /seo/lifekpi-pomodoro-focus-timer-25-minutes-en-1080.webp 1080w" sizes="(max-width: 600px) 20rem, 17.75rem" />
+                <img src="/seo/lifekpi-pomodoro-focus-timer-25-minutes-en.png" data-full-image="/seo/lifekpi-pomodoro-focus-timer-25-minutes-en-1080.webp" width="1080" height="1920" alt="LifeKPI Pomodoro Timer showing a focus session and statistics on a phone screen" fetchpriority="high" decoding="async" />
+              </picture>
+            </button>
+          </figure>
+        </header>
+
+        <section class="seo-content__section" aria-labelledby="scenarios-common">
+          <h2 id="scenarios-common">One timer for two scenarios</h2>
+          <p>Work and study involve different tasks, but both are hard to begin and easy to interrupt. A Pomodoro cycle creates a short boundary: now you work only on the selected next step.</p>
+          <ul class="seo-content__features">
+            <li>Tasks and subtasks, so you do not have to keep the plan in your head</li>
+            <li>Focus sessions and breaks with adjustable durations</li>
+            <li>Statistics that show completed sessions and focus time</li>
+            <li>Focus mode and ambient sounds for a calmer working environment</li>
+          </ul>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="scenarios-work">
+          <div class="seo-content__method-layout">
+            <div>
+              <h2 id="scenarios-work">Timer for work</h2>
+              <p>Choose one work task: prepare a report, review incoming material, write part of a document, or move a demanding project forward. Do not try to fit the whole day into one list.</p>
+              <p>Before you start, name the outcome for the next 25 minutes. When the timer ends, take a short break and decide whether to continue the same task or move to the next one.</p>
+              <p>When you need a clearer picture of the week, open <a class="seo-content__inline-link" href="/en/pomodoro-statistics/">focus-session statistics</a>.</p>
+            </div>
+            <figure class="seo-content__visual seo-content__visual--settings">
+              <button class="seo-content__visual-trigger" type="button" data-image-lightbox aria-haspopup="dialog" aria-label="Open the focus-session statistics image in full size">
+                <picture>
+                  <source type="image/webp" srcset="/seo/lifekpi-pomodoro-activity-statistics-en-540.webp 540w, /seo/lifekpi-pomodoro-activity-statistics-en-720.webp 720w, /seo/lifekpi-pomodoro-activity-statistics-en-1080.webp 1080w" sizes="(max-width: 600px) 20rem, 14.5rem" />
+                  <img src="/seo/lifekpi-pomodoro-activity-statistics-en.png" data-full-image="/seo/lifekpi-pomodoro-activity-statistics-en-1080.webp" width="1080" height="1920" alt="LifeKPI statistics with weekly focus time, active-day streak, and completed sessions" loading="lazy" decoding="async" />
+                </picture>
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="scenarios-study">
+          <div class="seo-content__method-layout">
+            <div>
+              <h2 id="scenarios-study">Timer for studying</h2>
+              <p>A study task can feel too large: prepare a term paper, read a chapter, or revisit a topic before an exam. Break it into small actions that fit one or several focus sessions.</p>
+              <p>Start with the most concrete step: find sources, make an outline, take notes on a section, or solve a set of exercises. After each session, mark what is done and choose the next step.</p>
+              <p>Use <a class="seo-content__inline-link" href="/en/pomodoro-with-tasks/">Pomodoro with tasks</a> to keep tasks and subtasks together.</p>
+            </div>
+            <figure class="seo-content__visual seo-content__visual--settings">
+              <button class="seo-content__visual-trigger" type="button" data-image-lightbox aria-haspopup="dialog" aria-label="Open the tasks and subtasks image in full size">
+                <picture>
+                  <source type="image/webp" srcset="/seo/lifekpi-pomodoro-tasks-and-subtasks-en-540.webp 540w, /seo/lifekpi-pomodoro-tasks-and-subtasks-en-720.webp 720w, /seo/lifekpi-pomodoro-tasks-and-subtasks-en-1080.webp 1080w" sizes="(max-width: 600px) 20rem, 14.5rem" />
+                  <img src="/seo/lifekpi-pomodoro-tasks-and-subtasks-en.png" data-full-image="/seo/lifekpi-pomodoro-tasks-and-subtasks-en-1080.webp" width="1080" height="1920" alt="A term-paper preparation task and subtasks in LifeKPI" loading="lazy" decoding="async" />
+                </picture>
+              </button>
+            </figure>
+          </div>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="scenarios-interval">
+          <h2 id="scenarios-interval">How to choose a work interval</h2>
+          <p>Begin with the classic cycle: 25 minutes of focus and a 5-minute short break. If your task needs deeper concentration or it is hard to hold attention, adjust the durations in settings and choose a rhythm you can repeat regularly.</p>
+          <p>Learn more about work and break sequences on <a class="seo-content__inline-link" href="/en/method/">How the Pomodoro method works</a>.</p>
+        </section>
+
+        <section id="faq" class="seo-content__section" aria-labelledby="scenarios-faq">
+          <h2 id="scenarios-faq">Frequently asked questions about a timer for work and study</h2>
+          <div class="seo-content__faq">
+            <details><summary>Can I use this Pomodoro timer for work?</summary><p>Yes. Choose a work task, run a focus session, take a break, and review your focus-time statistics.</p></details>
+            <details><summary>Can I use the timer for studying?</summary><p>Yes. Add a study task, break it into subtasks, and complete one clear next step during a focus session.</p></details>
+            <details><summary>Can I change the focus-session duration?</summary><p>Yes. In settings, change the duration of work, short breaks, and long breaks.</p></details>
+            <details><summary>Do I need an account?</summary><p>No. LifeKPI works in the browser with no account. Tasks, settings, and session history are stored locally in your browser.</p></details>
+          </div>
+        </section>
+
+        <aside class="seo-content__note">LifeKPI Pomodoro Timer does not replace a calendar, university learning system, or project-management tool. It is a simple tool for one next step, a focus session, and honest statistics.</aside>
+
+        <footer class="seo-content__footer">
+          <nav class="seo-content__links" aria-label="Site pages">
+            <a href="/en/">Open the timer</a>
+            <a href="/en/pomodoro-with-tasks/">Pomodoro with tasks</a>
+            <a href="/en/pomodoro-statistics/">Pomodoro statistics</a>
+            <a href="/en/method/">How the method works</a>
+            <a href="/en/about/">About the project</a>
+            <a href="/en/privacy/">Privacy</a>
+            <a href="/en/terms/">Terms</a>
+            <a href="/timer-dlya-raboty-i-ucheby/" lang="ru">Русская версия</a>
+          </nav>
+          <p class="seo-content__footer-copyright">© 2026 LifeKPI. All rights reserved.</p>
+        </footer>
+      </article>
+    </main>
+    <dialog class="seo-content__image-dialog" data-image-dialog aria-label="Image preview">
+      <div class="seo-content__image-dialog-frame">
+        <button class="seo-content__image-dialog-close" type="button" data-image-dialog-close aria-label="Close image preview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        <img data-image-dialog-image alt="" />
+      </div>
+    </dialog>
+    <script>
+      (function () {
+        var dialog = document.querySelector('[data-image-dialog]'); var dialogImage = document.querySelector('[data-image-dialog-image]'); var closeButton = document.querySelector('[data-image-dialog-close]'); var returnFocus = null;
+        if (!dialog || !dialogImage || !closeButton || !dialog.showModal) return;
+        document.querySelectorAll('[data-image-lightbox]').forEach(function (trigger) { trigger.addEventListener('click', function () { var source = trigger.querySelector('img'); if (!source) return; returnFocus = trigger; dialogImage.src = source.dataset.fullImage || source.currentSrc || source.src; dialogImage.alt = source.alt; dialog.showModal(); }); });
+        closeButton.addEventListener('click', function () { dialog.close(); }); dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); }); dialog.addEventListener('close', function () { dialogImage.alt = ''; if (returnFocus) returnFocus.focus(); returnFocus = null; });
+      }());
+    </script>
+  </body>
+</html>

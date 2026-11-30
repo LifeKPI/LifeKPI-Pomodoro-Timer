@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4D8EF6" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Страница не найдена | LifeKPI Помодоро</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      try {
+        var theme = window.localStorage.getItem('pomodoro-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme ? theme === 'dark' : prefersDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <main class="error-page" aria-labelledby="error-title-ru">
+      <article class="seo-content__inner error-page__card">
+        <img src="/icon-192.png?v=2" width="56" height="56" alt="" class="error-page__logo" aria-hidden="true" />
+
+        <div data-language="ru">
+          <p class="error-page__code" aria-hidden="true">404</p>
+          <h1 id="error-title-ru">Страница не найдена</h1>
+          <p class="seo-content__lead">Возможно, адрес изменился или в ссылке есть ошибка. Таймер по-прежнему доступен на главной странице.</p>
+          <a class="error-page__action" href="/">Вернуться к таймеру</a>
+        </div>
+
+        <div data-language="en" hidden lang="en">
+          <p class="error-page__code" aria-hidden="true">404</p>
+          <h1 id="error-title-en">Page not found</h1>
+          <p class="seo-content__lead">The address may have changed or the link may contain an error. The timer is still available on the home page.</p>
+          <a class="error-page__action" href="/en/">Back to the timer</a>
+        </div>
+      </article>
+    </main>
+    <script>
+      try {
+        var isEnglishPath = /^\/en(?:\/|$)/.test(window.location.pathname);
+        var savedLanguage = window.localStorage.getItem('pomodoro-language');
+        var language = isEnglishPath || (!/^\/[^/]+/.test(window.location.pathname) && savedLanguage === 'en') ? 'en' : 'ru';
+        document.documentElement.lang = language;
+        document.title = language === 'en' ? 'Page not found | LifeKPI Pomodoro' : 'Страница не найдена | LifeKPI Помодоро';
+        document.querySelectorAll('[data-language]').forEach(function (element) {
+          element.hidden = element.getAttribute('data-language') !== language;
+        });
+        var heading = document.getElementById(language === 'en' ? 'error-title-en' : 'error-title-ru');
+        if (heading) document.querySelector('main').setAttribute('aria-labelledby', heading.id);
+      } catch (e) {}
+    </script>
+  </body>
+</html>

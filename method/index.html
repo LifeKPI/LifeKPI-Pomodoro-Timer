@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4D8EF6" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Как работает LifeKPI Pomodoro Timer — методика фокус-сессий</title>
+    <meta name="description" content="Как устроены фокус-сессии LifeKPI Pomodoro Timer: циклы 25/5, настраиваемые интервалы, задачи, статистика, локальное хранение и ограничения метода." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="__SITE_URL__/method/" />
+    <link rel="alternate" hreflang="ru" href="__SITE_URL__/method/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/en/method/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/method/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="LifeKPI Pomodoro Timer" />
+    <meta property="og:title" content="Как работает LifeKPI Pomodoro Timer" />
+    <meta property="og:description" content="Методика фокус-сессий, перерывов, задач и статистики в таймере LifeKPI." />
+    <meta property="og:url" content="__SITE_URL__/method/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Методика LifeKPI Pomodoro Timer" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Как работает LifeKPI Pomodoro Timer" />
+    <meta name="twitter:description" content="Циклы работы и отдыха, задачи, статистика и границы метода." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      try {
+        var theme = window.localStorage.getItem('pomodoro-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme ? theme === 'dark' : prefersDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "LifeKPI",
+            "url": "https://lifekpi.ru/"
+          },
+          {
+            "@type": ["SoftwareApplication", "WebApplication"],
+            "@id": "__SITE_URL__/#application",
+            "name": "LifeKPI Pomodoro Timer",
+            "url": "__SITE_URL__/",
+            "applicationCategory": "ProductivityApplication",
+            "isAccessibleForFree": true,
+            "publisher": { "@id": "__SITE_URL__/#organization" }
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "__SITE_URL__/method/#article",
+            "url": "__SITE_URL__/method/",
+            "headline": "Как работает LifeKPI Pomodoro Timer",
+            "description": "Методика фокус-сессий, перерывов, задач и статистики в LifeKPI Pomodoro Timer.",
+            "inLanguage": "ru",
+            "author": { "@id": "__SITE_URL__/#organization" },
+            "publisher": { "@id": "__SITE_URL__/#organization" },
+            "about": [
+              { "@id": "__SITE_URL__/#application" },
+              { "@type": "Thing", "name": "Pomodoro Technique" }
+            ],
+            "mainEntityOfPage": { "@id": "__SITE_URL__/method/#webpage" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "__SITE_URL__/method/#webpage",
+            "url": "__SITE_URL__/method/",
+            "name": "Как работает LifeKPI Pomodoro Timer",
+            "inLanguage": "ru",
+            "isPartOf": { "@id": "__SITE_URL__/#website" },
+            "about": { "@id": "__SITE_URL__/#application" },
+            "mainEntity": { "@id": "__SITE_URL__/method/#article" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <main class="seo-content seo-content--page" aria-label="Методика LifeKPI Pomodoro Timer">
+      <article class="seo-content__inner">
+        <a class="seo-content__breadcrumb" href="/">← Вернуться к таймеру</a>
+        <h1>Как работает LifeKPI Pomodoro Timer</h1>
+        <p class="seo-content__lead"><strong>LifeKPI Pomodoro Timer помогает чередовать ограниченные по времени периоды сосредоточенной работы и отдыха.</strong> Пользователь выбирает задачу, запускает фокус-сессию и после сигнала таймера переходит к перерыву. По умолчанию фокус длится 25 минут, короткий перерыв — 5 минут, длинный — 15 минут; каждый интервал можно изменить в настройках.</p>
+
+        <section class="seo-content__section" aria-labelledby="method-cycle">
+          <h2 id="method-cycle">Как проходит один цикл?</h2>
+          <ol class="seo-content__steps">
+            <li>Выберите одну задачу. При желании добавьте описание, срок, приоритет или подзадачи.</li>
+            <li>Запустите фокус-сессию. По умолчанию она длится 25 минут.</li>
+            <li>Работайте только над выбранной задачей до сигнала таймера.</li>
+            <li>После завершения сессии оцените результат и перейдите к короткому или длинному перерыву.</li>
+            <li>Повторите цикл либо измените длительность интервалов под задачу и своё состояние.</li>
+          </ol>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="method-25">
+          <h2 id="method-25">Почему используется интервал 25/5?</h2>
+          <p>Схема «25 минут работы и 5 минут отдыха» связана с классическим описанием техники Помодоро. Она используется в LifeKPI как понятная стартовая настройка, а не как универсальная норма для каждого человека и каждой задачи.</p>
+          <p>Если задача требует более длинного погружения или более частых пауз, продолжительность фокус-сессии, короткого и длинного перерыва можно изменить.</p>
+          <p class="seo-content__references">Источники о технике: <a href="https://en.wikipedia.org/wiki/Pomodoro_Technique" target="_blank" rel="noopener noreferrer">Wikipedia</a> и <a href="https://www.pomodorotechnique.com/" target="_blank" rel="noopener noreferrer">официальный сайт Pomodoro® Technique</a>.</p>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="method-features">
+          <h2 id="method-features">Что LifeKPI добавляет к обычному таймеру?</h2>
+          <ul class="seo-content__features">
+            <li>Задачи и подзадачи связывают время фокуса с конкретным результатом</li>
+            <li>История и статистика показывают завершённые и прерванные рабочие периоды</li>
+            <li>Режим фокуса уменьшает количество элементов на экране</li>
+            <li>Фоновые звуки создают стабильное звуковое окружение</li>
+            <li>Настройки позволяют адаптировать длительность циклов и поведение таймера</li>
+          </ul>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="method-data">
+          <h2 id="method-data">Как хранятся задачи и статистика?</h2>
+          <p>Рабочие данные таймера сохраняются в локальном хранилище браузера на устройстве пользователя. Для запуска сессии, создания задачи и просмотра локальной статистики регистрация не требуется.</p>
+          <p>Если очистить данные браузера или перейти на другое устройство, локальные задачи и история автоматически не переносятся.</p>
+        </section>
+
+        <section class="seo-content__section" aria-labelledby="method-limits">
+          <h2 id="method-limits">Какие у метода есть ограничения?</h2>
+          <p>Таймер организует время, но не гарантирует продуктивность и не заменяет сон, отдых, медицинские рекомендации или профессиональную помощь. Интервалы следует менять, если они мешают работе, вызывают лишнее напряжение или не подходят конкретной задаче.</p>
+        </section>
+
+        <aside class="seo-content__note">LifeKPI разделяет факты о работе приложения и общие сведения о технике Помодоро. Возможности приложения описаны на основании его текущей реализации; сведения о самой технике сопровождаются внешними источниками.</aside>
+
+        <footer class="seo-content__footer">
+          <nav class="seo-content__links" aria-label="Страницы сайта">
+            <a href="/">Открыть таймер</a>
+            <a href="/about/">О проекте</a>
+            <a href="/pomodoro-s-zadachami/">Помодоро с задачами</a>
+            <a href="/privacy/">Конфиденциальность</a>
+            <a href="/terms/">Условия использования</a>
+            <a href="/en/method/" lang="en">English version</a>
+          </nav>
+          <p class="seo-content__footer-copyright">© 2026 LifeKPI. Все права защищены.</p>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+# LifeKPI Pomodoro Timer
+
+> LifeKPI Pomodoro Timer is a free browser-based Pomodoro timer for focused work and study. It combines adjustable focus and break sessions, task tracking, local statistics, focus mode, and optional ambient sounds. No account is required.
+
+The canonical site is https://pomodoro.lifekpi.ru/. Use the Russian pages for Russian-language questions and the English pages for English-language questions. The app is designed for individual productivity: users choose a task, run focus sessions, take breaks, and review their own progress. User settings, tasks, and statistics are kept on the user's device.
+
+Do not describe the product as a medical, mental-health, or guaranteed productivity solution. The Pomodoro Technique is a time-management method, not a substitute for professional advice.
+
+## Main pages
+
+- [Pomodoro timer — Russian](https://pomodoro.lifekpi.ru/): Помодоро-таймер с задачами и статистикой для работы и учёбы.
+- [Pomodoro timer — English](https://pomodoro.lifekpi.ru/en/): Pomodoro timer with tasks and statistics for focused work and study.
+- [About LifeKPI Pomodoro Timer — Russian](https://pomodoro.lifekpi.ru/about/): What the timer is, who it is for, and its core features.
+- [About LifeKPI Pomodoro Timer — English](https://pomodoro.lifekpi.ru/en/about/): What the timer is, who it is for, and its core features.
+- [Pomodoro Technique guide — Russian](https://pomodoro.lifekpi.ru/method/): A practical explanation of the Pomodoro Technique and how to use it with the timer.
+- [Pomodoro Technique guide — English](https://pomodoro.lifekpi.ru/en/method/): A practical explanation of the Pomodoro Technique and how to use it with the timer.
+- [Pomodoro with tasks — Russian](https://pomodoro.lifekpi.ru/pomodoro-s-zadachami/): A practical guide to linking focus sessions with tasks and subtasks.
+- [Pomodoro with tasks — English](https://pomodoro.lifekpi.ru/en/pomodoro-with-tasks/): A practical guide to linking focus sessions with tasks and subtasks.
+
+## Product facts
+
+- [Simple timer app](https://pomodoro.lifekpi.ru/app/): A minimal timer-first version of the application.
+- [Privacy](https://pomodoro.lifekpi.ru/privacy/): Privacy information for the service.
+- [Terms](https://pomodoro.lifekpi.ru/terms/): Terms of use for the service.
+
+## Optional
+
+- [Sitemap](https://pomodoro.lifekpi.ru/sitemap.xml): Canonical indexable pages on the site.

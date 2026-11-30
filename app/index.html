@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4D8EF6" />
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      #app-loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.85rem;
+        background: #f8fafc;
+        font-family: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, sans-serif;
+        transition: opacity 0.25s ease;
+      }
+      .dark #app-loading-screen { background: #020617; }
+      #app-loading-screen.app-loading-screen--hidden { opacity: 0; pointer-events: none; }
+      .app-loading-screen__spinner {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        border: 3px solid rgb(65 105 255 / 15%);
+        border-top-color: #4169ff;
+        animation: app-loading-spin 0.8s linear infinite;
+      }
+      @keyframes app-loading-spin { to { transform: rotate(360deg); } }
+      .app-loading-screen__brand { display: flex; align-items: center; justify-content: center; gap: 0.625rem; font-size: 1.05rem; font-weight: 700; line-height: 1; color: #0f172a; }
+      .dark .app-loading-screen__brand { color: #f8fafc; }
+      .app-loading-screen__logo { display: grid; width: 1.75rem; height: 1.75rem; place-items: center; font-size: 1.5rem; line-height: 1; }
+    </style>
+
+    <title>Помодоро-таймер | LifeKPI</title>
+    <meta name="description" content="Бесплатный Помодоро-таймер LifeKPI для спокойной и сосредоточенной работы." />
+    <meta name="application-name" content="LifeKPI Pomodoro Timer" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="ru" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/en/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LifeKPI Pomodoro Timer" />
+    <meta property="og:title" content="Помодоро-таймер | LifeKPI" />
+    <meta property="og:description" content="Простая версия бесплатного таймера фокуса без дополнительного информационного блока." />
+    <meta property="og:url" content="__SITE_URL__/app/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:alt" content="LifeKPI Помодоро — бесплатный таймер фокуса" />
+    <meta property="og:locale" content="ru_RU" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Помодоро-таймер | LifeKPI" />
+    <meta name="twitter:description" content="Простая версия бесплатного таймера фокуса LifeKPI." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta name="twitter:image:alt" content="LifeKPI Помодоро — бесплатный таймер фокуса" />
+
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <div id="app-loading-screen" aria-hidden="true">
+      <div class="app-loading-screen__spinner"></div>
+      <div class="app-loading-screen__brand"><span class="app-loading-screen__logo">🍅</span><span>LifeKPI Помодоро</span></div>
+    </div>
+    <script>
+      try {
+        var theme = window.localStorage.getItem('pomodoro-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme ? theme === 'dark' : prefersDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

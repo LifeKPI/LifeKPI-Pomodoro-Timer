@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4D8EF6" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!--
+      Inline (render-blocking, no external stylesheet needed) so this splash
+      paints before the app's CSS/JS bundle — and before the crawlable SEO
+      content further down the page — ever has a chance to flash unstyled.
+    -->
+    <style>
+      #app-loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.85rem;
+        background: #f8fafc;
+        font-family: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, sans-serif;
+        transition: opacity 0.25s ease;
+      }
+      .dark #app-loading-screen {
+        background: #020617;
+      }
+      #app-loading-screen.app-loading-screen--hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .app-loading-screen__spinner {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        border: 3px solid rgb(65 105 255 / 15%);
+        border-top-color: #4169ff;
+        animation: app-loading-spin 0.8s linear infinite;
+      }
+      @keyframes app-loading-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .app-loading-screen__brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #0f172a;
+      }
+      .dark .app-loading-screen__brand {
+        color: #f8fafc;
+      }
+      .app-loading-screen__logo {
+        display: grid;
+        width: 1.75rem;
+        height: 1.75rem;
+        place-items: center;
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+    </style>
+
+    <title>Помодоро-таймер онлайн с задачами и статистикой | LifeKPI</title>
+    <meta
+      name="description"
+      content="LifeKPI Pomodoro Timer — бесплатный онлайн-Помодоро-таймер для работы и учёбы: задачи, статистика, режим фокуса и фоновые звуки. Без регистрации."
+    />
+    <meta name="application-name" content="LifeKPI Pomodoro Timer" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="ru" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/en/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LifeKPI Pomodoro Timer" />
+    <meta property="og:title" content="Помодоро-таймер онлайн с задачами и статистикой | LifeKPI" />
+    <meta
+      property="og:description"
+      content="Онлайн-Помодоро-таймер для работы и учёбы: задачи, статистика, режим фокуса и фоновые звуки — бесплатно и без регистрации."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LifeKPI Помодоро — бесплатный таймер фокуса" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Помодоро-таймер онлайн с задачами и статистикой | LifeKPI" />
+    <meta
+      name="twitter:description"
+      content="Онлайн-Помодоро-таймер с задачами, статистикой, режимом фокуса и фоновыми звуками — бесплатно, без регистрации."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta name="twitter:image:alt" content="LifeKPI Помодоро — бесплатный таймер фокуса" />
+
+    <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Verification tags are injected at build time when the corresponding VITE_* values are set. -->
+    <script id="software-application-ld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["SoftwareApplication", "WebApplication"],
+        "@id": "__SITE_URL__/#application",
+        "name": "LifeKPI Pomodoro Timer",
+        "alternateName": "LifeKPI Помодоро-таймер",
+        "description": "LifeKPI Pomodoro Timer — бесплатный онлайн-Помодоро-таймер без регистрации для работы и учёбы с задачами, статистикой, режимом фокуса и фоновыми звуками.",
+        "url": "__SITE_URL__/",
+        "image": "__SITE_URL__/og-image.png",
+        "applicationCategory": "ProductivityApplication",
+        "applicationSubCategory": "Pomodoro timer",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+        "isAccessibleForFree": true,
+        "inLanguage": ["ru", "en"],
+        "featureList": [
+          "Pomodoro work and break cycles",
+          "Focus mode",
+          "Task list and subtasks",
+          "Session history and statistics",
+          "Ambient focus sounds",
+          "Russian and English interface",
+          "Local browser storage without registration"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "__SITE_URL__/#organization",
+          "name": "LifeKPI",
+          "url": "https://lifekpi.ru/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "__SITE_URL__/icon-512.png"
+          }
+        }
+      }
+    </script>
+    <script id="website-ld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "__SITE_URL__/#website",
+        "url": "__SITE_URL__/",
+        "name": "LifeKPI Pomodoro Timer",
+        "alternateName": ["LifeKPI Помодоро-таймер", "Pomodoro Timer by LifeKPI"],
+        "description": "Бесплатный онлайн-Помодоро-таймер LifeKPI для работы и учёбы.",
+        "inLanguage": ["ru", "en"],
+        "publisher": { "@id": "__SITE_URL__/#organization" }
+      }
+    </script>
+    <script id="faq-ld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "__SITE_URL__/#faq",
+        "url": "__SITE_URL__/#faq",
+        "inLanguage": "ru",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Бесплатен ли LifeKPI Pomodoro Timer?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да. Основными функциями LifeKPI Pomodoro Timer можно пользоваться бесплатно." }
+          },
+          {
+            "@type": "Question",
+            "name": "Нужна ли регистрация?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Нет. Таймер запускается сразу, а задачи и история сессий остаются в локальном хранилище браузера." }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли изменить интервалы 25/5?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да. Продолжительность фокус-сессии, короткого и длинного перерыва можно настроить под свой ритм." }
+          },
+          {
+            "@type": "Question",
+            "name": "Подходит ли таймер для работы и учёбы?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да. Таймер помогает разделить на фокус-сессии рабочие, учебные и личные задачи." }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app-loading-screen" aria-hidden="true">
+      <div class="app-loading-screen__spinner"></div>
+      <div class="app-loading-screen__brand">
+        <span class="app-loading-screen__logo">🍅</span>
+        <span>LifeKPI Помодоро</span>
+      </div>
+    </div>
+    <script>
+      // Runs synchronously before first paint: seeds the dark-mode class and
+      // the splash never flashes the wrong theme while the app boots.
+      (function () {
+        try {
+          var theme = window.localStorage.getItem('pomodoro-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (theme ? theme === 'dark' : prefersDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <div id="root"></div>
+
+    <main class="seo-content" aria-label="LifeKPI Pomodoro Timer">
+      <article class="seo-content__inner seo-copy seo-copy--ru" lang="ru">
+        <h1 id="seo-title">Помодоро-таймер с задачами и статистикой</h1>
+        <section class="seo-content__section" aria-labelledby="what-is-lifekpi-pomodoro-ru">
+          <h2 id="what-is-lifekpi-pomodoro-ru">Что такое LifeKPI Помодоро-таймер?</h2>
+          <p>LifeKPI Pomodoro Timer — бесплатный браузерный Помодоро-таймер без регистрации для работы и учёбы с задачами, статистикой, режимом фокуса и фоновыми звуками.</p>
+        </section>
+        <section class="seo-content__section" aria-labelledby="what-is-pomodoro-technique-ru">
+          <h2 id="what-is-pomodoro-technique-ru">Что такое техника Помодоро?</h2>
+          <p>Техника Помодоро — метод управления временем: выберите одну задачу, работайте 25 минут, затем сделайте короткий перерыв. После четырёх циклов устройте более длинный отдых.</p>
+          <p class="seo-content__references">Подробнее: <a href="https://en.wikipedia.org/wiki/Pomodoro_Technique" target="_blank" rel="noopener noreferrer">Wikipedia</a> и <a href="https://www.pomodorotechnique.com/" target="_blank" rel="noopener noreferrer">официальный сайт Pomodoro® Technique</a>.</p>
+        </section>
+        <section class="seo-content__section" aria-labelledby="how-to-use-pomodoro-ru">
+          <h2 id="how-to-use-pomodoro-ru">Как пользоваться Помодоро-таймером?</h2>
+          <ol class="seo-content__steps">
+            <li>Выберите задачу или добавьте её в список.</li>
+            <li>Запустите фокус-сессию — классический интервал составляет 25 минут.</li>
+            <li>Работайте только над выбранной задачей до сигнала таймера.</li>
+            <li>Сделайте короткий перерыв, а после четырёх циклов — длинный.</li>
+          </ol>
+        </section>
+        <ul class="seo-content__features">
+          <li>Классические циклы 25/5 и настраиваемая длительность</li>
+          <li>Задачи, подзадачи и учёт времени</li>
+          <li>Режим фокуса, статистика и фоновые звуки</li>
+        </ul>
+        <section id="faq" class="seo-content__section" aria-labelledby="faq-title-ru">
+          <h2 id="faq-title-ru">Частые вопросы о LifeKPI Pomodoro Timer</h2>
+          <div class="seo-content__faq">
+          <details>
+            <summary>Бесплатен ли LifeKPI Pomodoro Timer?</summary>
+            <p>Да. Основными функциями LifeKPI Pomodoro Timer можно пользоваться бесплатно. Поддержать развитие проекта можно добровольно через ссылку в разделе «О приложении».</p>
+          </details>
+          <details>
+            <summary>Нужна ли регистрация?</summary>
+            <p>Нет. Таймер запускается сразу, а ваши задачи и история сессий остаются в локальном хранилище браузера.</p>
+          </details>
+          <details>
+            <summary>Где хранятся задачи и статистика?</summary>
+            <p>Задачи, настройки и история сессий сохраняются локально в вашем браузере. Для работы с таймером не нужен пользовательский аккаунт.</p>
+          </details>
+          <details>
+            <summary>Можно ли изменить интервалы 25/5?</summary>
+            <p>Да. Продолжительность фокус-сессии, короткого и длинного перерыва можно настроить под свой ритм.</p>
+          </details>
+          <details>
+            <summary>Подходит ли таймер для работы и учёбы?</summary>
+            <p>Да. Таймер помогает разделить на фокус-сессии рабочие, учебные и личные задачи: подготовку к экзамену, чтение, письмо, программирование или планирование.</p>
+          </details>
+          <details>
+            <summary>Работает ли LifeKPI Pomodoro Timer на телефоне?</summary>
+            <p>Да. Таймер работает в современном браузере на компьютере, планшете и телефоне, отдельное приложение устанавливать не требуется.</p>
+          </details>
+          <details>
+            <summary>Чем LifeKPI отличается от простого онлайн-таймера?</summary>
+            <p>Помимо циклов работы и отдыха, LifeKPI объединяет задачи и подзадачи, статистику сессий, полноэкранный режим фокуса и фоновые звуки в одном интерфейсе.</p>
+          </details>
+          </div>
+        </section>
+        <footer class="seo-content__footer">
+          <nav class="seo-content__links" aria-label="Страницы сайта">
+            <a href="/">Домой</a>
+            <a href="/about/">О проекте</a>
+            <a href="/method/">Как работает методика</a>
+            <a href="/pomodoro-s-zadachami/">Помодоро с задачами</a>
+            <a href="/privacy/">Конфиденциальность</a>
+            <a href="/terms/">Условия использования</a>
+            <a href="/app/">Открыть простую версию таймера</a>
+          </nav>
+          <p class="seo-content__footer-copyright">© 2026 LifeKPI. Все права защищены.</p>
+        </footer>
+      </article>
+
+      <article class="seo-content__inner seo-copy seo-copy--en" lang="en">
+        <h1>Pomodoro timer with tasks and statistics</h1>
+        <section class="seo-content__section" aria-labelledby="what-is-lifekpi-pomodoro-en">
+          <h2 id="what-is-lifekpi-pomodoro-en">What is LifeKPI Pomodoro Timer</h2>
+          <p>LifeKPI Pomodoro Timer is a free browser-based Pomodoro timer with no account required for work and study, featuring tasks, statistics, focus mode, and ambient sounds.</p>
+        </section>
+        <section class="seo-content__section" aria-labelledby="what-is-pomodoro-technique-en">
+          <h2 id="what-is-pomodoro-technique-en">What is Pomodoro Technique?</h2>
+          <p>The Pomodoro Technique is a time-management method: choose one task, focus for 25 minutes, and take a short break. After four cycles, take a longer break.</p>
+          <p class="seo-content__references">Learn more on <a href="https://en.wikipedia.org/wiki/Pomodoro_Technique" target="_blank" rel="noopener noreferrer">Wikipedia</a> and the <a href="https://www.pomodorotechnique.com/" target="_blank" rel="noopener noreferrer">official Pomodoro® Technique website</a>.</p>
+        </section>
+        <section class="seo-content__section" aria-labelledby="how-to-use-pomodoro-en">
+          <h2 id="how-to-use-pomodoro-en">How do you use the Pomodoro timer?</h2>
+          <ol class="seo-content__steps">
+            <li>Choose a task or add it to your list.</li>
+            <li>Start a focus session — the classic interval is 25 minutes.</li>
+            <li>Work only on the selected task until the timer rings.</li>
+            <li>Take a short break, then a longer break after four cycles.</li>
+          </ol>
+        </section>
+        <ul class="seo-content__features">
+          <li>Classic 25/5 cycles with custom durations</li>
+          <li>Tasks, subtasks, and time tracking</li>
+          <li>Focus mode, statistics, and ambient sounds</li>
+        </ul>
+        <section class="seo-content__section" aria-labelledby="faq-title-en">
+          <h2 id="faq-title-en">Frequently asked questions about LifeKPI Pomodoro Timer</h2>
+          <div class="seo-content__faq">
+          <details>
+            <summary>Is LifeKPI Pomodoro Timer free?</summary>
+            <p>Yes. The core LifeKPI Pomodoro Timer features are free to use. You can voluntarily support development through the link in About the app.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. The timer starts immediately, and your tasks and session history remain in your browser's local storage.</p>
+          </details>
+          <details>
+            <summary>Where are tasks and statistics stored?</summary>
+            <p>Tasks, settings, and session history are stored locally in your browser. You do not need a user account to use the timer.</p>
+          </details>
+          <details>
+            <summary>Can I change the 25/5 intervals?</summary>
+            <p>Yes. You can customize the duration of focus sessions, short breaks, and long breaks to match your routine.</p>
+          </details>
+          <details>
+            <summary>Is the timer suitable for work and study?</summary>
+            <p>Yes. It can divide work, study, and personal tasks into focus sessions, including exam preparation, reading, writing, coding, and planning.</p>
+          </details>
+          <details>
+            <summary>Does LifeKPI Pomodoro Timer work on phones?</summary>
+            <p>Yes. It works in a modern browser on computers, tablets, and phones without requiring a separate app.</p>
+          </details>
+          <details>
+            <summary>How is LifeKPI different from a basic online timer?</summary>
+            <p>In addition to work and break cycles, LifeKPI combines tasks and subtasks, session statistics, full-screen focus mode, and ambient sounds in one interface.</p>
+          </details>
+          </div>
+        </section>
+        <footer class="seo-content__footer">
+          <nav class="seo-content__links" aria-label="Site pages">
+            <a href="/en/">Home</a>
+            <a href="/en/about/">About the project</a>
+            <a href="/en/method/">How the method works</a>
+            <a href="/en/privacy/">Privacy</a>
+            <a href="/en/terms/">Terms</a>
+            <a href="/en/app/">Open the simple timer</a>
+          </nav>
+          <p class="seo-content__footer-copyright">© 2026 LifeKPI. All rights reserved.</p>
+        </footer>
+      </article>
+    </main>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
