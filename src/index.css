@@ -67,10 +67,7 @@ body {
   border-top: 0;
 }
 
-/* Tablet and mobile: the fixed cookie-consent banner sits over the bottom of
-   this section, so reserve extra bottom padding here — otherwise the last FAQ
-   item (and its "privacy" anchor, which the banner itself links to) is hidden
-   behind the banner. Side padding is also trimmed to match the narrower viewport. */
+/* Adjust spacing for narrower viewports. */
 @media (max-width: 900px) {
   .seo-content {
     padding: 3rem 1.25rem 8rem;

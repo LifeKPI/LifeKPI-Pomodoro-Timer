@@ -312,7 +312,6 @@ interface ActiveTaskSummaryProps {
   onCreateTask?: () => Promise<Task | null>;
   onUpdateTask?: (task: Task) => Promise<void>;
   onDeleteTask?: (taskId: string) => void;
-  onSubtaskCreated?: (taskId: string) => void;
 }
 
 export function ActiveTaskSummary({
@@ -332,7 +331,6 @@ export function ActiveTaskSummary({
   onCreateTask,
   onUpdateTask,
   onDeleteTask,
-  onSubtaskCreated,
 }: ActiveTaskSummaryProps) {
   const [showTaskList, setShowTaskList] = useState(false);
   const [search, setSearch] = useState('');
@@ -491,7 +489,6 @@ export function ActiveTaskSummary({
       };
       setSubtasks([...subtasks, newSubtask]);
       setNewSubtaskTitle('');
-      onSubtaskCreated?.(task.id);
     }
   };
 

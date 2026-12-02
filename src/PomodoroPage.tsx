@@ -72,7 +72,6 @@ import PomodoroTutorial from './components/PomodoroTutorial';
 import { MODAL_ANIMATION, MODAL_TRANSITION, MODAL_OVERLAY_TRANSITION } from './lib/modalAnimation';
 import { playAmbient, setAmbientVolume, stopAmbient } from './lib/ambientAudio';
 import { playChime } from './lib/chime';
-import { loadYandexMetrika, trackFirstMetrikaGoal, trackMetrikaGoal, trackMetrikaRetention } from './lib/analytics';
 import { BOOSTY_URL, FOUNDER_SITE_URL } from './lib/projectLinks';
 
 type Toast = { id: string; message: string; icon?: boolean };
@@ -1662,60 +1661,6 @@ const Toasts = ({ toasts, dismiss }: { toasts: Toast[]; dismiss: (id: string) =>
 );
 
 // ---------------------------------------------------------------------------
-// Cookie consent — analytics only ever runs once the visitor agrees
-// ---------------------------------------------------------------------------
-const CookieConsentBanner = ({ onAccept, language }: { onAccept: () => void; language: string }) => {
-  const [rotation, setRotation] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let frame = 0;
-    const updateRotation = () => {
-      frame = 0;
-      setRotation(window.scrollY * 0.12);
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateRotation);
-    };
-
-    updateRotation();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  return (
-    <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: 12 }}
-    className="pointer-events-none fixed inset-x-0 bottom-6 z-[1300] flex justify-center px-4 sm:justify-end sm:pr-6"
-  >
-    <div className="pointer-events-auto relative z-0 flex max-w-lg items-center gap-3 overflow-hidden rounded-2xl bg-[#4D8EF6] px-4 py-3 shadow-md">
-      <div className="pointer-events-none absolute inset-0 z-0 rounded-2xl bg-gradient-to-tr from-white/0 to-white opacity-30 mix-blend-hard-light" />
-      <img
-        src="/cookie-XWPAT3wa.webp"
-        alt=""
-        className="relative z-10 h-9 w-9 shrink-0 rounded-full object-cover transition-transform duration-150 ease-out"
-        style={{ transform: `rotate(${rotation}deg)` }}
-      />
-      <p className="relative z-10 flex-1 text-xs font-medium text-white sm:text-sm">
-        {language === 'en' ? 'We use cookies.' : 'Мы используем cookies.'}
-      </p>
-      <div className="relative z-10 flex shrink-0">
-        <button type="button" onClick={onAccept} className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#326FCF] transition-colors hover:bg-white/90">
-          {language === 'en' ? 'OK' : 'Хорошо'}
-        </button>
-      </div>
-    </div>
-    </motion.div>
-  );
-};
-
-// ---------------------------------------------------------------------------
 // Main page
 // ---------------------------------------------------------------------------
 export default function PomodoroPage() {
@@ -1846,7 +1791,6 @@ export default function PomodoroPage() {
   const [isRunning, setIsRunning] = useState<boolean>(initialIsRunning);
   const [sessionStartedAt, setSessionStartedAt] = useState<number | null>(null);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
-  const [cookieConsent, setCookieConsent] = useLocalStorage<'accepted' | 'declined' | 'pending'>('pomodoro-cookie-consent', 'pending');
   const [headerMenuOpen, setHeaderMenuOpen] = useState<boolean>(false);
   const [ambientPanelOpen, setAmbientPanelOpen] = useState<boolean>(false);
   const [focusModeOpen, setFocusModeOpen] = useState<boolean>(false);
@@ -2022,19 +1966,6 @@ export default function PomodoroPage() {
 
       const isWorkSession = completedType === 'work';
 
-      if (isWorkSession && completionSource === 'timer') {
-        trackMetrikaGoal('timer_complete', {
-          actual_duration_seconds: actualSeconds,
-          planned_duration_seconds: plannedSeconds,
-          task_linked: Boolean(activeTaskId),
-        });
-        trackFirstMetrikaGoal('first_focus_session_completed', {
-          actual_duration_seconds: actualSeconds,
-          planned_duration_seconds: plannedSeconds,
-          task_linked: Boolean(activeTaskId),
-        });
-      }
-
       if (isWorkSession && completionSource === 'timer' && activeTaskId) {
         const currentTask = tasks.find((t) => t.id === activeTaskId);
         if (currentTask) {
@@ -2187,14 +2118,6 @@ export default function PomodoroPage() {
     if (Notification.permission === 'default') Notification.requestPermission().catch(() => {});
   }, [settings.notifications]);
 
-  // Analytics only ever loads once the visitor accepts the cookie banner.
-  useEffect(() => {
-    if (cookieConsent === 'accepted') {
-      loadYandexMetrika();
-      trackMetrikaRetention();
-    }
-  }, [cookieConsent]);
-
   const dismissToast = useCallback((id: string) => setToasts((prev) => prev.filter((toast) => toast.id !== id)), []);
 
   useEffect(() => {
@@ -2204,31 +2127,15 @@ export default function PomodoroPage() {
   }, [toasts]);
 
   const handleSettingsUpdate = useCallback((updater: (prev: SettingsState) => SettingsState) => {
-    setSettings((prev) => {
-      const next = updater(prev);
-      const changedSettings = Object.keys(next).filter((key) => next[key as keyof SettingsState] !== prev[key as keyof SettingsState]);
-
-      if (changedSettings.length > 0) {
-        // One activation goal per browser is more useful than recording every
-        // slider movement, while the setting names still show what was used.
-        trackFirstMetrikaGoal('settings_changed', { settings: changedSettings.join(',') });
-        if (!prev.ambientEnabled && next.ambientEnabled) {
-          trackFirstMetrikaGoal('sound_enabled', { sound_id: next.ambientTrack });
-        }
-      }
-
-      return next;
-    });
+    setSettings(updater);
   }, []);
 
   const openFocusMode = useCallback(() => {
-    trackMetrikaGoal('focus_mode_enabled');
     setFocusModeOpen(true);
   }, []);
 
   const handleDurationChange = (type: SessionType, value: number) => {
     setDurations((prev) => ({ ...prev, [type]: value }));
-    trackFirstMetrikaGoal('settings_changed', { settings: `${type}_duration` });
     if (sessionType === type) setTimeLeft(value * 60);
   };
 
@@ -2246,17 +2153,6 @@ export default function PomodoroPage() {
 
     deadlineRef.current = Date.now() + timeLeftRef.current * 1000;
     setSessionStartedAt((current) => current ?? Date.now());
-    if (sessionType === 'work' && sessionStartedAt === null) {
-      const plannedDurationSeconds = Math.max((activeTaskId && taskDuration !== null ? taskDuration : durations.work) * 60, 1);
-      trackMetrikaGoal('timer_start', {
-        planned_duration_seconds: plannedDurationSeconds,
-        task_linked: Boolean(activeTaskId),
-      });
-      trackFirstMetrikaGoal('first_focus_session_started', {
-        planned_duration_seconds: plannedDurationSeconds,
-        task_linked: Boolean(activeTaskId),
-      });
-    }
     setIsRunning(true);
   };
 
@@ -2468,17 +2364,12 @@ export default function PomodoroPage() {
   const handleCreateTask = useCallback(async () => {
     try {
       const task = await addTask({ title: '' });
-      if (task) trackMetrikaGoal('task_created');
       return task;
     } catch (error) {
       console.error('Error creating task:', error);
       return null;
     }
   }, [addTask]);
-
-  const handleSubtaskCreated = useCallback(() => {
-    trackMetrikaGoal('subtask_created');
-  }, []);
 
   const handleUpdateTask = useCallback(
     async (task: Task) => {
@@ -2694,7 +2585,6 @@ export default function PomodoroPage() {
                     onCreateTask={handleCreateTask}
                     onUpdateTask={handleUpdateTask}
                     onDeleteTask={removeTask}
-                    onSubtaskCreated={handleSubtaskCreated}
                   />
                 ) : (
                   <div className="w-full">
@@ -2766,15 +2656,6 @@ export default function PomodoroPage() {
         <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} language={language} />
 
         <Toasts toasts={toasts} dismiss={dismissToast} />
-
-        <AnimatePresence>
-          {cookieConsent === 'pending' && (
-            <CookieConsentBanner
-              language={language}
-              onAccept={() => setCookieConsent('accepted')}
-            />
-          )}
-        </AnimatePresence>
 
         <PomodoroTutorial
           isOpen={tutorialOpen}

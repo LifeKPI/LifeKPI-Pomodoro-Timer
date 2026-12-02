@@ -27,7 +27,6 @@ jobs:
       - run: npm --ignore-scripts run build
         env:
           VITE_SITE_URL: https://pomodoro.lifekpi.ru
-          VITE_YANDEX_METRIKA_ID: '111957663'
           VITE_GOOGLE_SITE_VERIFICATION: UNgMmIMFeWj1A8zd9lBeiuCRiaCXrxXoda82HuWTwy8
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
